@@ -137,14 +137,16 @@ dialog p.d{font-size:15px;margin:6px 0 20px;font-weight:400;color:#fff}
 @media (max-width:820px){
 .nav .links a{display:none}
 .hero{grid-template-columns:1fr}
-.stage{order:-1;max-width:520px;margin:0 auto;width:100%}
+.stage{order:-1;width:100%;max-width:380px;height:min(76vw,300px);overflow:hidden;margin:0 auto;-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent);mask-image:linear-gradient(to bottom,#000 68%,transparent)}
+.hero{padding-top:12px}
+.hero .text{padding:0 0 24px}
 .cols,.steps,.pr .in{grid-template-columns:1fr}
 .words{justify-items:start}
 .words span:nth-child(n){margin-right:0}
 .pr .in{min-height:0}
 .cta .contacts{flex-direction:column;align-items:flex-start;margin-top:36px}
 .dir{border-radius:36px}
-#money{height:calc(46px + min(100vw - 32px, 520px) * 1.1533)}
+#money{top:40px;bottom:auto;height:calc(min(76vw,300px) - 30px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 50px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 50px,#000 calc(100% - 60px),transparent 100%)}
 .nav{font-size:13px;padding:12px 18px}
 .exp .row{flex-direction:column;align-items:flex-start;gap:4px}
 .exp .lead{text-align:left;font-size:18px}
@@ -154,6 +156,30 @@ dialog p.d{font-size:15px;margin:6px 0 20px;font-weight:400;color:#fff}
 .cta .btnrow{margin-top:32px}
 .cta .btnrow .btn{width:100%;max-width:340px;justify-content:center}
 .step{min-height:0}
+.hero .text>p:last-child{text-align:center}
+.dir{transition:background-color 2s ease,border-color 2s ease}
+.dir .num{transition:color 2s ease,background-color 2s ease}
+.dir h3,.dir p{transition:color 2s ease}
+.dir.act{background:#fff;border-color:#fff}
+.dir.act .num{background:#E6E9EC;color:var(--green)}
+.dir.act h3{color:#4A5560}
+.dir.act p{color:#6B7580}
+.exp h2{text-align:center}
+.exp .row{align-items:center}
+.exp .lead{text-align:center}
+.dir{border-radius:28px;gap:14px;padding:10px 18px 10px 10px}
+.dir .num{width:48px;height:48px;font-size:18px}
+.dir h3{font-size:17px}
+.dir p{font-size:13px;opacity:1;margin-top:2px}
+.cols{gap:28px;padding:36px 0;font-size:15px;line-height:1.5}
+.cols h3{text-align:left;font-size:19px}
+.exp .chev{margin:6px 8px 0}
+.pr .in{padding:44px 24px}
+.pr .ttl{font-size:38px}
+.words{gap:8px}
+.words span{font-size:38px}
+.cta h2{line-height:1.15}
+.cta .contacts a{display:inline-block;padding:6px 0;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -203,7 +229,7 @@ dialog[open]{animation:none}
 
 <section class="exp sec" id="about">
   <div class="wrap">
-    <h2>Мой опыт и навыки</h2>
+    <h2>Опыт и навыки</h2>
     <div class="row">
       <p class="lead">Профессиональный опыт в сфере консалтинга и маркетинга</p>
       <svg class="chev" viewBox="0 0 66 90" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none" aria-hidden="true"><path d="M3 3l24 42L3 87"/><path d="M21 3l24 42-24 42"/><path d="M39 3l24 42-24 42"/></svg>
@@ -274,6 +300,11 @@ document.getElementById("dlgX").addEventListener("click", function(){ closeD(); 
 dlg.addEventListener("click", function(e){ if (e.target === dlg) closeD(); });
 dlg.querySelectorAll("a.opt").forEach(function(a){ a.addEventListener("click", function(){ setTimeout(function(){ closeD(); }, 150); }); });
 
+// на телефоне карточки направлений загораются, когда проходят через середину экрана
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("act", e.isIntersecting); }); }, { rootMargin: "-46% 0px -46% 0px" });
+  document.querySelectorAll(".dir").forEach(function(d){ io.observe(d); });
+}
 // слова «принципов» проявляются по очереди, а при возврате вверх исчезают
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var wd = document.getElementById("words");
